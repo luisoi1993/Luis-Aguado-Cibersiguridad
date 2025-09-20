@@ -1,0 +1,6 @@
+# Descifrar el archivo (solo posible en la misma máquina/usuario)
+$encryptedText = Get-Content "codigo.txt"
+$secureString = ConvertTo-SecureString $encryptedText
+$BSTR = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureString)
+$decryptedText = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)
+Write-Output $decryptedText
